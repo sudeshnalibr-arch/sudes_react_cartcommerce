@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../features/products/productSlice";
-import ProductCard from "../components/ProductCard";
+import ProductCard from "../components/productCard";
 import Pagination from "@mui/material/Pagination";
 import Stack from "@mui/material/Stack";
 import Autocomplete from "@mui/material/Autocomplete";
