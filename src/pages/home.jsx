@@ -17,6 +17,7 @@ const Home = () => {
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const [searchValue, setSearchValue] = useState("");
+  const [sorted, setSorted] = useState(null)
 
   const productsPerPage = 8;
 
@@ -47,6 +48,16 @@ const Home = () => {
 
   const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
 
+
+  const ascending = () => {
+    let sortTitle = currentProducts.sort((a, b) => a.title.localeCompare(b.title));
+    setSorted(sortTitle);
+  };
+  const sortedPrice = () => {
+    let sortPrice = currentProducts.sort((a,b) => a.price - b.price);
+    setSorted(sortPrice);
+  } 
+
   return (
 
     <>
@@ -64,6 +75,11 @@ const Home = () => {
             <TextField {...params} label="Search products" variant="outlined" />
           )}
         />
+
+      </div>
+      <div style={{display:"flex", gap:"30px", marginBottom:"30px"}} >
+        <button onClick={ascending} >By Name</button>
+         <button onClick={sortedPrice} >By Price</button>
       </div>
 
 
